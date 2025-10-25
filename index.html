@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan Dapa & Zulfa</title>
+
+  <!-- ====== GAYA ====== -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #6a2cfc, #6432ee);
+      margin: 0;
+      padding: 0;
+      color: #050000;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 30px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-size: 2.3em;
+      color: #0026fc;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: #040007;
+    }
+
+    p {
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .couple {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      animation: fadeIn 2s ease;
+    }
+
+    .person {
+      width: 45%;
+      min-width: 200px;
+    }
+
+    .person img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #000000;
+      transition: transform 0.4s ease;
+    }
+
+    .person img:hover {
+      transform: scale(1.08);
+    }
+
+    .date {
+      background: #2b02f8;
+      color: white;
+      padding: 18px;
+      border-radius: 15px;
+      margin: 30px 0;
+      animation: fadeIn 2.5s ease;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button, a.btn {
+      background-color: #6d597a;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    button:hover, a.btn:hover {
+      background-color: #000000;
+    }
+
+    .footer {
+      font-size: 0.9em;
+      color: #555;
+      margin-top: 20px;
+    }
+
+    audio {
+      margin-top: 20px;
+      outline: none;
+    }
+
+    /* Animasi Lembut saat scroll */
+    .fade-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Undangan Pernikahan</h1>
+    <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir dalam acara pernikahan kami:</p>
+
+    <!-- FOTO MEMPELAI -->
+    <div class="couple fade-scroll">
+      <div class="person">
+        <img src="dapa.jpg" alt="Mempelai Pria">
+        <h2>Dapa</h2>
+        <p>Putra dari Bapak V & Ibu A</p>
+      </div>
+
+      <div class="person">
+        <img src="zulfa.jpg" alt="Mempelai Wanita">
+        <h2>Zulfa</h2>
+        <p>Putri dari Bapak K & Ibu N</p>
+      </div>
+    </div>
+
+    <!-- DETAIL ACARA -->
+    <div class="date fade-scroll">
+      <h2>Sabtu, 14 Desember 2035</h2>
+      <p>Pukul 09.00 WIB - Selesai</p>
+      <p>WhiteDove Coffe</p>
+    </div>
+
+    <p class="fade-scroll">Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+
+    <!-- TOMBOL AKSI -->
+    <div class="buttons fade-scroll">
+      <a class="btn" href="https://maps.app.goo.gl/Rjt14TZPFPcN5KZb8" target="_blank">📍 Lihat Lokasi</a>
+      <a class="btn" href="https://wa.me/6285713349135" target="_blank">💬 Konfirmasi via WhatsApp</a>
+    </div>
+
+    <!-- MUSIK LATAR -->
+    <audio controls autoplay loop>
+      <source src="numb.mp3" type="audio/mpeg">
+      Browser Anda tidak mendukung audio.
+    </audio>
+
+    <div class="footer">
+      <p>© 2025 Dapa & Zulfa Wedding</p>
+    </div>
+  </div>
+
+  <!-- ====== SCRIPT UNTUK ANIMASI SCROLL ====== -->
+  <script>
+    const fadeElements = document.querySelectorAll('.fade-scroll');
+    window.addEventListener('scroll', () => {
+      fadeElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
